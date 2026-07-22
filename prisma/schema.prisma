@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum ClassificationStatus {
+  pending
+  completed
+  failed
+}
+
+model GarmentImage {
+  id                   String               @id @default(cuid())
+  imagePath            String
+  originalFilename     String
+  description          String               @default("")
+  garmentTypes         String               @default("[]")
+  styles               String               @default("[]")
+  materials            String               @default("[]")
+  colors               String               @default("[]")
+  patterns             String               @default("[]")
+  seasons              String               @default("[]")
+  occasions            String               @default("[]")
+  consumerProfiles     String               @default("[]")
+  trendNotes           String               @default("[]")
+  continent            String?
+  country              String?
+  city                 String?
+  locationContext      String?
+  designer             String?
+  capturedAt           DateTime?
+  designerTags         String               @default("[]")
+  designerNotes        String?
+  designerObservations String?
+  aiRawOutput          String?
+  aiModel              String?
+  classificationStatus ClassificationStatus @default(pending)
+  classificationError  String?
+  createdAt            DateTime             @default(now())
+  updatedAt            DateTime             @updatedAt
+}
